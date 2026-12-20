@@ -32,10 +32,10 @@ import net.minecraft.creativetab.CreativeTabs;
 import net.minecraftforge.common.DimensionManager;
 import net.minecraftforge.common.MinecraftForge;
 
-@Mod(modid="etherreborn", version="0.2.1", name="The Ether Reborn Content", dependencies="required-after:ether")
+@Mod(modid="etherreborn", version="0.2.2", name="The Ether Reborn Content", dependencies="required-after:ether")
 public class AOM {
     public static final String MODID = "etherreborn";
-    public static final String VERSION = "0.2.1";
+    public static final String VERSION = "0.2.2";
     public static int etherID = 165;
     public static int netherID = 166;
     private static int modGuiIndex = 0;

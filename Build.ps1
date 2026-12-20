@@ -38,5 +38,5 @@ if ($LASTEXITCODE -ne 0) { throw 'Remapper compilation failed.' }
 & "$jdk/jar.exe" cf "$project/build/ether-dev.jar" -C $out . -C "$project/src/main/resources" .
 if ($LASTEXITCODE -ne 0) { throw 'JAR packaging failed.' }
 & "$jdk/java.exe" -cp "$tools/classes;$asm" top.luotiany1.ether.tools.Remap srg "$tools/mcp-stable-12" `
-    "$project/build/ether-dev.jar" "$project/build/libs/ether-union-1.7.10-0.2.1.jar" "$tools/forge-1.7.10-srg.jar"
+    "$project/build/ether-dev.jar" "$project/build/libs/ether-union-1.7.10-0.2.2.jar" "$tools/forge-1.7.10-srg.jar"
 if ($LASTEXITCODE -ne 0) { throw 'Production remapping failed.' }

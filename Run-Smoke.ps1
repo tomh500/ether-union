@@ -20,7 +20,7 @@ $null = New-Item -ItemType Directory -Force -Path "$test/mods"
 foreach ($previousMod in Get-ChildItem -LiteralPath "$test/mods" -Filter '*.jar' -File) {
     Remove-Item -LiteralPath $previousMod.FullName
 }
-Copy-Item -LiteralPath "$PSScriptRoot/build/libs/ether-union-1.7.10-0.2.1.jar" -Destination "$test/mods/ether-union.jar" -Force
+Copy-Item -LiteralPath "$PSScriptRoot/build/libs/ether-union-1.7.10-0.2.2.jar" -Destination "$test/mods/ether-union.jar" -Force
 Copy-Item -LiteralPath $EulaFile -Destination "$test/eula.txt" -Force
 if ($WithPack) {
     foreach ($mod in Get-ChildItem -LiteralPath "$mc/mods" -Filter '*.jar') {

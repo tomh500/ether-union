@@ -35,6 +35,7 @@ public final class ClientSmoke {
                 new WorldSettings(6431641710L, WorldSettings.getGameTypeById(1), true, false, WorldType.FLAT).enableCommands());
         } else if (stage == 1 && game.thePlayer != null && ticks > 60) {
             top.luotiany1.ether.compat.LocalizationChecks.run();
+            capture("cognition-zero-overworld.png");
             if (((net.minecraft.block.BlockFire)top.luotiany1.ether.reborn.common.blocks.BlockManager.DimensionalFire).getFireIcon(0) == null
                 || ((net.minecraft.block.BlockFire)mod_olympian.CustomFire).getFireIcon(0) == null)
                 throw new AssertionError("Custom fire icons missing");
@@ -48,6 +49,10 @@ public final class ClientSmoke {
             ticks = 0;
         } else if (stage == 20 && ticks > 40) {
             top.luotiany1.ether.cognition.CognitionNetwork.Status status = top.luotiany1.ether.cognition.client.CognitionClient.status();
+            if (ticks == 60) {
+                if (status.corruption != 0 || status.resistance != 0) throw new AssertionError("Expected zero exposure");
+                capture("cognition-zero-exposure.png");
+            }
             if (ticks < 1100 && status.corruption > 0) throw new AssertionError("Natural exposure fired before a minute");
             if (ticks > 2400) throw new AssertionError("Natural exposure did not reach the client");
             if (status.corruption == 0) return;

@@ -13,6 +13,7 @@ import net.minecraft.item.*;
 import net.minecraft.util.*;
 import net.minecraftforge.client.event.*;
 import org.lwjgl.input.Keyboard;
+import top.luotiany1.ether.EtherConfig;
 import top.luotiany1.ether.cognition.*;
 import static top.luotiany1.ether.cognition.CognitionEffect.*;
 
@@ -177,7 +178,10 @@ public final class CognitionClient extends Gui {
             drawRect(x, y - 4, x + 1, y + 5, 0xFFFFFFFF);
         }
         if (!status.enabled) return;
-        boolean corruptionVisible = status.entered && status.corruption > 0;
+        boolean zeroInPseudoNether = game.theWorld != null
+            && game.theWorld.provider.dimensionId == EtherConfig.netherDimension
+            && status.corruption == 0 && status.resistance == 0;
+        boolean corruptionVisible = (status.entered && status.corruption > 0) || zeroInPseudoNether;
         if (!corruptionVisible && status.resistance == 0) return;
         int color = corruptionVisible ? status.corruption >= 95 ? 0xFF5555 : status.corruption >= 75 ? 0xFF9955
             : status.corruption >= 50 ? 0xFFFF55 : 0xEEEEEE : 0x88EEDD;

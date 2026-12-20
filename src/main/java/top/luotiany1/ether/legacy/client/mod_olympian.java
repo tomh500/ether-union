@@ -110,7 +110,7 @@ import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraftforge.common.DimensionManager;
 import net.minecraftforge.common.util.EnumHelper;
 
-@Mod(modid="ether", name="The Ether Union", version="0.2.1",
+@Mod(modid="ether", name="The Ether Union", version="0.2.2",
     dependencies="after:GalacticraftCore;after:GalacticraftMars;after:GalaxySpace;after:ExtraPlanets;after:MorePlanet")
 public class mod_olympian {
     @Mod.EventHandler
