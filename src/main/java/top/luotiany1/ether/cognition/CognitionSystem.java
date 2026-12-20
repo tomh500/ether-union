@@ -46,6 +46,7 @@ public final class CognitionSystem {
             NBTTagCompound persisted = player.getEntityData().getCompoundTag(EntityPlayer.PERSISTED_NBT_TAG);
             state = CognitionState.read(persisted.getCompoundTag(KEY));
             states.put(player, state);
+            CognitivePotions.restore(player, persisted.getTagList("EtherCognitionPotions", 10));
         }
         return state;
     }
@@ -55,6 +56,7 @@ public final class CognitionSystem {
         if (!data.hasKey(EntityPlayer.PERSISTED_NBT_TAG))
             data.setTag(EntityPlayer.PERSISTED_NBT_TAG, new NBTTagCompound());
         data.getCompoundTag(EntityPlayer.PERSISTED_NBT_TAG).setTag(KEY, get(player).write());
+        data.getCompoundTag(EntityPlayer.PERSISTED_NBT_TAG).setTag("EtherCognitionPotions", CognitivePotions.write(player));
     }
 
     public static boolean affected(EntityPlayer player) {
@@ -95,7 +97,7 @@ public final class CognitionSystem {
             boolean stillActive = false;
             for (CognitionEffect other : CognitionEffect.values())
                 if (state.active(other) && potionFor(other) == potion) stillActive = true;
-            if (!stillActive) player.removePotionEffect(potion.id);
+            if (!stillActive) CognitivePotions.release(player, potion.id);
         }
         for (CognitionEffect effect : CognitionEffect.values())
             if ((started & effect.bit()) != 0) start(player, state, effect);
@@ -151,7 +153,7 @@ public final class CognitionSystem {
     }
 
     public static void suspend(EntityPlayer player, CognitionState state) {
-        if (state.mask() != 0) clearEpisodes(player, state);
+        clearEpisodes(player, state);
         PotionEffect wither = player.getActivePotionEffect(Potion.wither);
         if (state.witherLocked && wither != null && wither.getDuration() > 1000000)
             player.removePotionEffect(Potion.wither.id);
@@ -165,7 +167,7 @@ public final class CognitionSystem {
             case VERTIGO: amplifier = 1; break;
             default: break;
         }
-        if (potion != null) player.addPotionEffect(new PotionEffect(potion.id, state.effects[effect.ordinal()], amplifier));
+        if (potion != null) CognitivePotions.apply(player, potion, state.effects[effect.ordinal()], amplifier);
     }
 
     private static Potion potionFor(CognitionEffect effect) {
@@ -183,10 +185,7 @@ public final class CognitionSystem {
     }
 
     public static void clearEpisodes(EntityPlayer player, CognitionState state) {
-        for (CognitionEffect effect : CognitionEffect.values()) {
-            Potion potion = potionFor(effect);
-            if (state.active(effect) && potion != null) player.removePotionEffect(potion.id);
-        }
+        CognitivePotions.releaseAll(player);
         state.clearEffects();
     }
 
@@ -222,6 +221,7 @@ public final class CognitionSystem {
             state.witherLocked = false;
             state.curseTicks = 0;
             state.clearEffects();
+            CognitivePotions.forget(player);
             save(player);
         }
     }
@@ -230,6 +230,10 @@ public final class CognitionSystem {
         if (event.entityPlayer.worldObj.isRemote) return;
         CognitionState copy = CognitionState.read(get(event.original).write());
         states.put(event.entityPlayer, copy);
+        CognitivePotions.restore(event.entityPlayer, CognitivePotions.write(event.original));
+        if (!event.wasDeath && event.entityPlayer instanceof EntityPlayerMP && affected(event.entityPlayer))
+            for (CognitionEffect effect : CognitionEffect.values())
+                if (copy.active(effect) && !copy.witherLocked) start((EntityPlayerMP)event.entityPlayer, copy, effect);
         runtime.remove(event.original);
         save(event.entityPlayer);
     }
@@ -241,6 +245,7 @@ public final class CognitionSystem {
         save(event.player);
         states.remove(event.player);
         runtime.remove(event.player);
+        CognitivePotions.forget(event.player);
     }
     @SubscribeEvent public void respawn(cpw.mods.fml.common.gameevent.PlayerEvent.PlayerRespawnEvent event) {
         if (event.player instanceof EntityPlayerMP) sync((EntityPlayerMP)event.player, 0);

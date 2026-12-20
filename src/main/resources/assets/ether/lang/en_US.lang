@@ -159,6 +159,24 @@ achievement.ether_serious=Are You Serious?
 achievement.ether_serious.desc=Survive for over five minutes and witness Wither III.
 achievement.ether_finale=666, Unbelievable
 achievement.ether_finale.desc=Reach twenty hearts of miasma damage in one hit. The boundary ends here.
+container.etherWings=Wings
+ether.cognition.command.usage=/ethercognition [status] or /ethercognition set <0-100>
+ether.cognition.command.status=Erosion %s%%; resistance %s%%/%s%%; dimension %s.
+ether.cognition.command.set=Erosion set to %s%%. An already locked Wither remains until death.
+ether.cognition.command.exposure=Pseudo Nether exposure: %s active seconds until consuming 1%% resistance, or adding 1%% erosion when none remains.
+ether.cognition.command.recovery=Heaven purification: %s active seconds until removing 1%% erosion.
+ether.cognition.command.resistance=Heaven resistance: %s active seconds until gaining 1%% resistance.
+ether.cognition.command.disabled=Cognition is disabled in the server configuration.
+ether.cognition.command.creative=This game mode does not accumulate erosion or apply impairments. affectCreative defaults to false.
+ether.cognition.command.locked=Wither is locked until this death. All other cognitive impairments are suspended.
+ether.cognition.command.waiting=Erosion and resistance are both 0%%, so the HUD is hidden. Paused game time does not count as exposure.
+ether.cognition.command.below=HUD synchronized. Random impairments start at 25%%.
+ether.cognition.command.active=Effect pools are unlocked. Each slot waits independently before an episode.
+ether.cognition.command.heaven=This dimension is configured for heaven purification and resistance.
+ether.cognition.command.outside=This dimension does not increase erosion. Existing erosion and unlocked effects remain.
+ether.cognition.command.hidden=There is no erosion or resistance to display. Natural erosion only grows in the pseudo Nether.
+ether.cognition.command.stored=Stored resistance is displayed and will absorb the next incoming erosion.
+ether.cognition.command.capped=Resistance has reached its current cap and will not grow naturally.
 
 
 

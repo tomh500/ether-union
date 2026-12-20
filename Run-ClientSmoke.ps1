@@ -11,7 +11,7 @@ $mc = Get-EtherMinecraft $MinecraftDirectory
 $client = Get-EtherClient $mc $Version $NativesDirectory
 $game = Join-Path $PSScriptRoot 'run-client'
 $null = New-Item -ItemType Directory -Force -Path "$game/mods"
-Copy-Item -LiteralPath "$PSScriptRoot/build/libs/ether-union-1.7.10-0.2.0.jar" -Destination "$game/mods/ether-union.jar" -Force
+Copy-Item -LiteralPath "$PSScriptRoot/build/libs/ether-union-1.7.10-0.2.1.jar" -Destination "$game/mods/ether-union.jar" -Force
 $cp = (@(Get-EtherLibraries $mc) + $client.Jar) -join ';'
 Push-Location $game
 try {

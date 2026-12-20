@@ -3,7 +3,7 @@
     "modid": "ether",
     "name": "The Ether Union",
     "description": "Minecraft 1.7.10 port of The Ether 2.9.6. Includes the legacy Ether alongside the rewrite and a separate pseudo Nether.",
-    "version": "0.2.0",
+    "version": "0.2.1",
     "mcversion": "1.7.10",
     "authorList": ["Damoniy (original mod)", "luotiany1 (port)"]
   },
@@ -11,7 +11,7 @@
     "modid": "etherreborn",
     "name": "The Ether Union - Reborn",
     "description": "Content from Ether 0.7.13, with a separate pseudo Nether and ground-level black miasma. Bundled with The Ether Union.",
-    "version": "0.2.0",
+    "version": "0.2.1",
     "mcversion": "1.7.10",
     "authorList": ["Damoniy (original mod)", "luotiany1 (port)"]
   }

@@ -62,7 +62,6 @@ public final class CognitionContent {
         if (!CognitionConfig.enabled) return;
         CognitionState state = CognitionSystem.get(player);
         int flash = 0;
-        long oldMask = state.mask();
         if (player.dimension == EtherConfig.netherDimension) {
             state.reduce(4);
         } else if (player.dimension == 0) {
@@ -79,9 +78,6 @@ public final class CognitionContent {
             if (state.corruption > 0) state.reduce(1); else state.addResistance(1);
         }
         if (state.witherLocked || state.corruption == 0) {
-            // Restore the mask long enough to remove potions when reduce() cleared the timers.
-            for (CognitionEffect effect : CognitionEffect.values())
-                if ((oldMask & effect.bit()) != 0 && !state.active(effect)) state.effects[effect.ordinal()] = 1;
             CognitionSystem.clearEpisodes(player, state);
         }
         CognitionSystem.enforceWither(player, state);

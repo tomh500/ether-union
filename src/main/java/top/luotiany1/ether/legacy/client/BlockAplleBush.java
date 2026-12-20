@@ -21,6 +21,11 @@ import net.minecraftforge.common.IPlantable;
 
 public class BlockAplleBush
 extends BlockFlower {
+    @SideOnly(Side.CLIENT)
+    @Override public void getSubBlocks(net.minecraft.item.Item item, net.minecraft.creativetab.CreativeTabs tab, java.util.List variants) {
+        variants.add(new ItemStack(item, 1, 0));
+    }
+
     @SideOnly(value=Side.CLIENT)
     private IIcon[] iconArray;
 

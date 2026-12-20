@@ -34,6 +34,7 @@ public final class ClientSmoke {
             game.launchIntegratedServer("ether-visual-" + System.currentTimeMillis(), "Ether Visual Test",
                 new WorldSettings(6431641710L, WorldSettings.getGameTypeById(1), true, false, WorldType.FLAT).enableCommands());
         } else if (stage == 1 && game.thePlayer != null && ticks > 60) {
+            top.luotiany1.ether.compat.LocalizationChecks.run();
             if (((net.minecraft.block.BlockFire)top.luotiany1.ether.reborn.common.blocks.BlockManager.DimensionalFire).getFireIcon(0) == null
                 || ((net.minecraft.block.BlockFire)mod_olympian.CustomFire).getFireIcon(0) == null)
                 throw new AssertionError("Custom fire icons missing");
@@ -42,6 +43,21 @@ public final class ClientSmoke {
             ticks = 0;
         } else if (stage == 2 && game.theWorld != null && game.theWorld.provider.dimensionId == AOM.netherID && ticks > 240) {
             capture("pseudo-nether-miasma.png");
+            game.thePlayer.sendChatMessage("/ether-smoke-view exposure");
+            stage = 20;
+            ticks = 0;
+        } else if (stage == 20 && ticks > 40) {
+            top.luotiany1.ether.cognition.CognitionNetwork.Status status = top.luotiany1.ether.cognition.client.CognitionClient.status();
+            if (ticks < 1100 && status.corruption > 0) throw new AssertionError("Natural exposure fired before a minute");
+            if (ticks > 2400) throw new AssertionError("Natural exposure did not reach the client");
+            if (status.corruption == 0) return;
+            if (!status.entered || status.corruption != 1) throw new AssertionError("Unexpected natural exposure state");
+            stage = 21;
+            ticks = 0;
+        } else if (stage == 21 && ticks > 20) {
+            capture("cognition-natural-exposure.png");
+            System.out.println("ETHER_CLIENT_NATURAL_EXPOSURE_OK");
+            game.thePlayer.sendChatMessage("/ethercognition status");
             game.thePlayer.sendChatMessage("/ether-smoke-view cognition");
             stage = 3;
             ticks = 0;

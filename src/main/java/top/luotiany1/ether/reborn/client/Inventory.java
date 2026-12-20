@@ -56,11 +56,11 @@ implements IInventory {
     }
 
     public String getInventoryName() {
-        return "Custom Inventory";
+        return "container.etherWings";
     }
 
     public boolean isCustomInventoryName() {
-        return "Custom Inventory".length() > 0;
+        return false;
     }
 
     public int getInventoryStackLimit() {

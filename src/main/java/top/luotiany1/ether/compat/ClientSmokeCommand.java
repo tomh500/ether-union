@@ -30,7 +30,11 @@ public final class ClientSmokeCommand extends CommandBase {
             player.addPotionEffect(new net.minecraft.potion.PotionEffect(net.minecraft.potion.Potion.regeneration.id, 1200, 5));
             state.entered = true;
             top.luotiany1.ether.cognition.CognitionSystem.clearEpisodes(player, state);
-            if (args[0].equals("cognition")) {
+            if (args[0].equals("exposure")) {
+                state.corruption = state.resistance = state.curseTicks = 0;
+                state.exposureClock = state.recoveryClock = state.resistanceClock = 0;
+                state.entered = state.witherLocked = false;
+            } else if (args[0].equals("cognition")) {
                 state.corruption = 50;
                 state.slotEffect[0] = top.luotiany1.ether.cognition.CognitionEffect.INPUT_LAG.ordinal();
                 state.effects[state.slotEffect[0]] = 300;

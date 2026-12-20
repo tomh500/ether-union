@@ -110,11 +110,12 @@ import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraftforge.common.DimensionManager;
 import net.minecraftforge.common.util.EnumHelper;
 
-@Mod(modid="ether", name="The Ether Union", version="0.2.0",
+@Mod(modid="ether", name="The Ether Union", version="0.2.1",
     dependencies="after:GalacticraftCore;after:GalacticraftMars;after:GalaxySpace;after:ExtraPlanets;after:MorePlanet")
 public class mod_olympian {
     @Mod.EventHandler
     public void clientSmokeCommand(cpw.mods.fml.common.event.FMLServerStartingEvent event) {
+        event.registerServerCommand(new top.luotiany1.ether.cognition.CognitionCommand());
         if (Boolean.getBoolean("ether.clientSmoke"))
             event.registerServerCommand(new top.luotiany1.ether.compat.ClientSmokeCommand());
     }

@@ -20,6 +20,11 @@ import net.minecraftforge.event.terraingen.TerrainGen;
 
 public class OlimpyanSapling
 extends BlockFlower {
+    @cpw.mods.fml.relauncher.SideOnly(cpw.mods.fml.relauncher.Side.CLIENT)
+    @Override public void getSubBlocks(net.minecraft.item.Item item, net.minecraft.creativetab.CreativeTabs tab, java.util.List variants) {
+        variants.add(new net.minecraft.item.ItemStack(item, 1, 0));
+    }
+
     protected OlimpyanSapling(int i) {
         super(0);
         float f = 0.4f;

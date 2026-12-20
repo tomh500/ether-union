@@ -117,6 +117,8 @@ public final class CognitionState {
     }
 
     private boolean conflicts(CognitionEffect effect) {
+        if (effect == CognitionEffect.NAUSEA) return active(CognitionEffect.VERTIGO);
+        if (effect == CognitionEffect.VERTIGO) return active(CognitionEffect.NAUSEA);
         if (effect == CognitionEffect.SLOWNESS) return active(CognitionEffect.SEVERE_SLOWNESS);
         if (effect == CognitionEffect.SEVERE_SLOWNESS) return active(CognitionEffect.SLOWNESS);
         if (effect == CognitionEffect.MINING_FATIGUE) return active(CognitionEffect.SEVERE_FATIGUE);

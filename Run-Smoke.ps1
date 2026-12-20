@@ -17,7 +17,10 @@ if (!(Select-String -LiteralPath $EulaFile -Pattern '^\s*eula\s*=\s*true\s*$' -Q
 }
 $test = Join-Path $PSScriptRoot $(if ($DisableCognition) { 'run-disabled-smoke' } elseif ($WithPack) { 'run-pack-smoke' } else { 'run-smoke' })
 $null = New-Item -ItemType Directory -Force -Path "$test/mods"
-Copy-Item -LiteralPath "$PSScriptRoot/build/libs/ether-union-1.7.10-0.2.0.jar" -Destination "$test/mods/ether-union.jar" -Force
+foreach ($previousMod in Get-ChildItem -LiteralPath "$test/mods" -Filter '*.jar' -File) {
+    Remove-Item -LiteralPath $previousMod.FullName
+}
+Copy-Item -LiteralPath "$PSScriptRoot/build/libs/ether-union-1.7.10-0.2.1.jar" -Destination "$test/mods/ether-union.jar" -Force
 Copy-Item -LiteralPath $EulaFile -Destination "$test/eula.txt" -Force
 if ($WithPack) {
     foreach ($mod in Get-ChildItem -LiteralPath "$mc/mods" -Filter '*.jar') {

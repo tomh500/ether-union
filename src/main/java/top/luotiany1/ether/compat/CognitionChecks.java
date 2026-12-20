@@ -177,7 +177,7 @@ public final class CognitionChecks {
         state.entered = true;
         state.corruption = 50;
         state.effects[CognitionEffect.POISON.ordinal()] = 100;
-        player.addPotionEffect(new PotionEffect(Potion.poison.id, 100, 0));
+        CognitivePotions.apply(player, Potion.poison, 100, 0);
         state.increase(50);
         CognitionSystem.clearEpisodes(player, state);
         CognitionSystem.enforceWither(player, state);
@@ -192,6 +192,7 @@ public final class CognitionChecks {
         player.setHealth(4);
         player.heal(8);
         check(player.getHealth() == 12, "Healing must remain possible during the curse");
+        potionOwnership(world);
         LivingHurtEvent hurt = new LivingHurtEvent(player, DamageSource.wither, 1);
         new CognitionSystem().hurt(hurt);
         check(hurt.ammount == 2, "Runtime Wither single-hit damage");
@@ -235,6 +236,45 @@ public final class CognitionChecks {
         check(landing != null && CognitionSystem.safeFeet(world, landing[0], landing[1], landing[2]), "Safe teleport landing");
         sleep(world);
         System.out.println("ETHER_COGNITION_LIFECYCLE_OK milk,healing,clone,death,essence,landing");
+    }
+
+    private static void potionOwnership(WorldServer world) {
+        FakePlayer player = new FakePlayer(world, new GameProfile(UUID.randomUUID(), "PotionOwnerTest"));
+        player.playerNetServerHandler = new net.minecraft.network.NetHandlerPlayServer(
+            net.minecraft.server.MinecraftServer.getServer(), new net.minecraft.network.NetworkManager(false), player);
+        PotionEffect external = new PotionEffect(Potion.moveSlowdown.id, 6000, 1);
+        player.addPotionEffect(external);
+        CognitivePotions.apply(player, Potion.moveSlowdown, 300, 0);
+        CognitivePotions.releaseAll(player);
+        check(player.getActivePotionEffect(Potion.moveSlowdown) == external, "Existing external potion was removed");
+        player.clearActivePotions();
+        CognitivePotions.apply(player, Potion.moveSlowdown, 300, 0);
+        CognitivePotions.releaseAll(player);
+        check(!player.isPotionActive(Potion.moveSlowdown), "Own potion was not removed");
+        CognitivePotions.apply(player, Potion.moveSlowdown, 300, 0);
+        player.addPotionEffect(new PotionEffect(Potion.moveSlowdown.id, 6000, 1));
+        CognitivePotions.releaseAll(player);
+        check(player.getActivePotionEffect(Potion.moveSlowdown).getAmplifier() == 1
+            && player.getActivePotionEffect(Potion.moveSlowdown).getDuration() == 6000, "External stronger potion was removed");
+        player.clearActivePotions();
+        CognitivePotions.apply(player, Potion.moveSlowdown, 300, 0);
+        player.addPotionEffect(new PotionEffect(Potion.moveSlowdown.id, 6000, 0));
+        CognitivePotions.releaseAll(player);
+        check(player.getActivePotionEffect(Potion.moveSlowdown).getDuration() == 6000, "External extension was removed");
+        player.clearActivePotions();
+        CognitivePotions.apply(player, Potion.poison, 300, 0);
+        net.minecraft.nbt.NBTTagList saved = CognitivePotions.write(player);
+        CognitivePotions.forget(player);
+        CognitivePotions.restore(player, saved);
+        CognitivePotions.releaseAll(player);
+        check(!player.isPotionActive(Potion.poison), "Own potion ownership did not survive save/restore");
+        CognitivePotions.apply(player, Potion.poison, 300, 0);
+        player.removePotionEffect(Potion.poison.id);
+        PotionEffect replacement = new PotionEffect(Potion.poison.id, 300, 0);
+        player.addPotionEffect(replacement);
+        CognitivePotions.releaseAll(player);
+        check(player.getActivePotionEffect(Potion.poison) == replacement, "External replacement identity was not preserved");
+        System.out.println("ETHER_COGNITION_POTION_OWNERSHIP_OK existing,stronger,extended,replaced,reloaded");
     }
 
     private static final class Sleeper extends FakePlayer {
