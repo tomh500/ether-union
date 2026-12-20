@@ -1,0 +1,81 @@
+package top.luotiany1.ether.reborn;
+
+import top.luotiany1.ether.reborn.common.blocks.BlockManager;
+import top.luotiany1.ether.reborn.common.items.ItemManager;
+import cpw.mods.fml.common.registry.GameRegistry;
+import java.util.Iterator;
+import java.util.List;
+import net.minecraft.block.Block;
+import net.minecraft.init.Blocks;
+import net.minecraft.init.Items;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
+import net.minecraft.item.crafting.CraftingManager;
+import net.minecraft.item.crafting.IRecipe;
+
+public class RecipeManager {
+    public static void recipes() {
+        System.out.print("Loading recipes");
+        GameRegistry.addSmelting((Block)BlockManager.EglantineOre, (ItemStack)new ItemStack(ItemManager.eglantine, 1), (float)2.0f);
+        GameRegistry.addShapelessRecipe((ItemStack)new ItemStack(ItemManager.wingsCelestial, 1), (Object[])new Object[]{new ItemStack(ItemManager.CelestialPlate, 1), new ItemStack(ItemManager.wings, 1)});
+        GameRegistry.addShapelessRecipe((ItemStack)new ItemStack(ItemManager.wingsRuby, 1), (Object[])new Object[]{new ItemStack(ItemManager.RubyPlate, 1), new ItemStack(ItemManager.wings, 1)});
+        GameRegistry.addShapelessRecipe((ItemStack)new ItemStack(ItemManager.wingsDiamond, 1), (Object[])new Object[]{new ItemStack((Item)Items.diamond_chestplate, 1), new ItemStack(ItemManager.wings, 1)});
+        GameRegistry.addShapelessRecipe((ItemStack)new ItemStack(ItemManager.wingsSapphire, 1), (Object[])new Object[]{new ItemStack(ItemManager.SapphirePlate, 1), new ItemStack(ItemManager.wings, 1)});
+        GameRegistry.addShapelessRecipe(new ItemStack(ItemManager.lighter),
+            Items.feather, Items.flint, Items.flint);
+        GameRegistry.addShapelessRecipe((ItemStack)new ItemStack(ItemManager.wings, 1), (Object[])new Object[]{new ItemStack(ItemManager.wingRight, 1), new ItemStack(ItemManager.wingRight, 1)});
+        GameRegistry.addRecipe((ItemStack)new ItemStack(ItemManager.wingRight, 1), (Object[])new Object[]{" yy", "yyy", "y  ", Character.valueOf('y'), Items.feather});
+        GameRegistry.addRecipe((ItemStack)new ItemStack(ItemManager.RubyHelmet, 1), (Object[])new Object[]{"TTT", "T T", Character.valueOf('T'), ItemManager.ruby});
+        GameRegistry.addRecipe((ItemStack)new ItemStack(BlockManager.etherTorch, 4), (Object[])new Object[]{"x", "z", Character.valueOf('x'), ItemManager.amethyst, Character.valueOf('z'), ItemManager.whiteStick});
+        GameRegistry.addRecipe((ItemStack)new ItemStack(ItemManager.RubyPlate, 1), (Object[])new Object[]{"T T", "TTT", "TTT", Character.valueOf('T'), ItemManager.ruby});
+        GameRegistry.addRecipe((ItemStack)new ItemStack(ItemManager.RubyLegs, 1), (Object[])new Object[]{"TTT", "T T", "T T", Character.valueOf('T'), ItemManager.ruby});
+        GameRegistry.addRecipe((ItemStack)new ItemStack(ItemManager.RubyBoots, 1), (Object[])new Object[]{"T T", "T T", Character.valueOf('T'), ItemManager.ruby});
+        GameRegistry.addRecipe((ItemStack)new ItemStack(ItemManager.TopazHelmet, 1), (Object[])new Object[]{"TTT", "T T", Character.valueOf('T'), ItemManager.topaz});
+        GameRegistry.addRecipe((ItemStack)new ItemStack(ItemManager.TopazPlate, 1), (Object[])new Object[]{"T T", "TTT", "TTT", Character.valueOf('T'), ItemManager.topaz});
+        GameRegistry.addRecipe((ItemStack)new ItemStack(ItemManager.TopazLegs, 1), (Object[])new Object[]{"TTT", "T T", "T T", Character.valueOf('T'), ItemManager.topaz});
+        GameRegistry.addRecipe((ItemStack)new ItemStack(ItemManager.TopazBoots, 1), (Object[])new Object[]{"T T", "T T", Character.valueOf('T'), ItemManager.topaz});
+        GameRegistry.addRecipe((ItemStack)new ItemStack(ItemManager.SapphireHelmet, 1), (Object[])new Object[]{"TTT", "T T", "   ", Character.valueOf('T'), ItemManager.sapphire});
+        GameRegistry.addRecipe((ItemStack)new ItemStack(ItemManager.SapphirePlate, 1), (Object[])new Object[]{"T T", "TTT", "TTT", Character.valueOf('T'), ItemManager.sapphire});
+        GameRegistry.addRecipe((ItemStack)new ItemStack(ItemManager.SapphireLegs, 1), (Object[])new Object[]{"TTT", "T T", "T T", Character.valueOf('T'), ItemManager.sapphire});
+        GameRegistry.addRecipe((ItemStack)new ItemStack(ItemManager.SapphireBoots, 1), (Object[])new Object[]{"T T", "T T", Character.valueOf('T'), ItemManager.sapphire});
+        GameRegistry.addRecipe((ItemStack)new ItemStack(ItemManager.EglatineHelmet, 1), (Object[])new Object[]{"TTT", "T T", "   ", Character.valueOf('T'), ItemManager.eglantine});
+        GameRegistry.addRecipe((ItemStack)new ItemStack(ItemManager.EglatinePlate, 1), (Object[])new Object[]{"T T", "TTT", "TTT", Character.valueOf('T'), ItemManager.eglantine});
+        GameRegistry.addRecipe((ItemStack)new ItemStack(ItemManager.EglatineLegs, 1), (Object[])new Object[]{"TTT", "T T", "T T", Character.valueOf('T'), ItemManager.eglantine});
+        GameRegistry.addRecipe((ItemStack)new ItemStack(ItemManager.EglatineBoots, 1), (Object[])new Object[]{"T T", "T T", Character.valueOf('T'), ItemManager.eglantine});
+        GameRegistry.addRecipe((ItemStack)new ItemStack(BlockManager.etherPlanks, 4), (Object[])new Object[]{"x", Character.valueOf('x'), BlockManager.whiteWood});
+        GameRegistry.addRecipe((ItemStack)new ItemStack(Blocks.planks, 4), (Object[])new Object[]{"x", Character.valueOf('x'), BlockManager.log});
+        GameRegistry.addRecipe((ItemStack)new ItemStack(ItemManager.whiteStick, 4), (Object[])new Object[]{"x", "x", Character.valueOf('x'), BlockManager.etherPlanks});
+        GameRegistry.addRecipe((ItemStack)new ItemStack(ItemManager.whiteStick, 4), (Object[])new Object[]{"x", "x", Character.valueOf('x'), BlockManager.brownPlanks});
+        GameRegistry.addRecipe((ItemStack)new ItemStack(Blocks.crafting_table, 1), (Object[])new Object[]{"xx", "xx", Character.valueOf('x'), BlockManager.etherPlanks});
+        GameRegistry.addRecipe((ItemStack)new ItemStack((Block)Blocks.chest, 1), (Object[])new Object[]{"xxx", "x x", "xxx", Character.valueOf('x'), BlockManager.etherPlanks});
+        GameRegistry.addRecipe((ItemStack)new ItemStack(Blocks.furnace, 1), (Object[])new Object[]{"xxx", "x x", "xxx", Character.valueOf('x'), BlockManager.holyStone});
+        GameRegistry.addRecipe((ItemStack)new ItemStack(Blocks.wooden_door, 1), (Object[])new Object[]{"xx", "xx", "xx", Character.valueOf('x'), BlockManager.etherPlanks});
+        GameRegistry.addRecipe((ItemStack)new ItemStack(ItemManager.RubySword, 1), (Object[])new Object[]{"x", "x", "y", Character.valueOf('x'), ItemManager.ruby, Character.valueOf('y'), ItemManager.whiteStick});
+        GameRegistry.addRecipe((ItemStack)new ItemStack(ItemManager.EglantineSword, 1), (Object[])new Object[]{"x", "x", "y", Character.valueOf('x'), ItemManager.eglantine, Character.valueOf('y'), ItemManager.whiteStick});
+        GameRegistry.addRecipe((ItemStack)new ItemStack(ItemManager.AgathaSword, 1), (Object[])new Object[]{"x", "x", "y", Character.valueOf('x'), ItemManager.agate, Character.valueOf('y'), ItemManager.whiteStick});
+        GameRegistry.addRecipe((ItemStack)new ItemStack(ItemManager.SapphireSword, 1), (Object[])new Object[]{"x", "x", "y", Character.valueOf('x'), ItemManager.sapphire, Character.valueOf('y'), ItemManager.whiteStick});
+        GameRegistry.addRecipe((ItemStack)new ItemStack(ItemManager.TopazSword, 1), (Object[])new Object[]{"x", "x", "y", Character.valueOf('x'), ItemManager.topaz, Character.valueOf('y'), ItemManager.whiteStick});
+        GameRegistry.addRecipe((ItemStack)new ItemStack(ItemManager.SapphireShovel, 1), (Object[])new Object[]{" x ", " y ", " y ", Character.valueOf('x'), ItemManager.sapphire, Character.valueOf('y'), ItemManager.whiteStick});
+        GameRegistry.addRecipe((ItemStack)new ItemStack(ItemManager.SapphirePickAxe, 1), (Object[])new Object[]{"xxx", " y ", " y ", Character.valueOf('x'), ItemManager.sapphire, Character.valueOf('y'), ItemManager.whiteStick});
+        GameRegistry.addRecipe((ItemStack)new ItemStack(ItemManager.SapphireAxe, 1), (Object[])new Object[]{"xx ", "xy ", " y ", Character.valueOf('x'), ItemManager.sapphire, Character.valueOf('y'), ItemManager.whiteStick});
+        GameRegistry.addRecipe((ItemStack)new ItemStack(ItemManager.WoodenSword, 1), (Object[])new Object[]{" x ", " x ", " y ", Character.valueOf('x'), BlockManager.etherPlanks, Character.valueOf('y'), ItemManager.whiteStick});
+        GameRegistry.addRecipe((ItemStack)new ItemStack(ItemManager.WoodenShovel, 1), (Object[])new Object[]{" x ", " y ", " y ", Character.valueOf('x'), BlockManager.etherPlanks, Character.valueOf('y'), ItemManager.whiteStick});
+        GameRegistry.addRecipe((ItemStack)new ItemStack(ItemManager.WoodenPickaxe, 1), (Object[])new Object[]{"xxx", " y ", " y ", Character.valueOf('x'), BlockManager.etherPlanks, Character.valueOf('y'), ItemManager.whiteStick});
+        GameRegistry.addRecipe((ItemStack)new ItemStack(ItemManager.WoodenAxe, 1), (Object[])new Object[]{"xx ", "xy ", " y ", Character.valueOf('x'), BlockManager.etherPlanks, Character.valueOf('y'), ItemManager.whiteStick});
+        GameRegistry.addRecipe((ItemStack)new ItemStack(ItemManager.StoneSword, 1), (Object[])new Object[]{" x ", " x ", " y ", Character.valueOf('x'), BlockManager.holyStone, Character.valueOf('y'), ItemManager.whiteStick});
+        GameRegistry.addRecipe((ItemStack)new ItemStack(ItemManager.StoneShovel, 1), (Object[])new Object[]{" x ", " y ", " y ", Character.valueOf('x'), BlockManager.holyStone, Character.valueOf('y'), ItemManager.whiteStick});
+        GameRegistry.addRecipe((ItemStack)new ItemStack(ItemManager.StonePickaxe, 1), (Object[])new Object[]{"xxx", " y ", " y ", Character.valueOf('x'), BlockManager.holyStone, Character.valueOf('y'), ItemManager.whiteStick});
+        GameRegistry.addRecipe((ItemStack)new ItemStack(ItemManager.StoneAxe, 1), (Object[])new Object[]{"xx ", "xy ", " y ", Character.valueOf('x'), BlockManager.holyStone, Character.valueOf('y'), ItemManager.whiteStick});
+        GameRegistry.addRecipe((ItemStack)new ItemStack(ItemManager.RubyPickAxe, 1), (Object[])new Object[]{"xxx", " y ", " y ", Character.valueOf('x'), ItemManager.ruby, Character.valueOf('y'), ItemManager.whiteStick});
+        GameRegistry.addRecipe((ItemStack)new ItemStack(ItemManager.RubyAxe, 1), (Object[])new Object[]{"xx ", "xy ", " y ", Character.valueOf('x'), ItemManager.ruby, Character.valueOf('y'), ItemManager.whiteStick});
+        GameRegistry.addRecipe((ItemStack)new ItemStack(ItemManager.TopazShovel, 1), (Object[])new Object[]{" x ", " y ", " y ", Character.valueOf('x'), ItemManager.topaz, Character.valueOf('y'), ItemManager.whiteStick});
+        GameRegistry.addRecipe((ItemStack)new ItemStack(ItemManager.TopazPickaxe, 1), (Object[])new Object[]{"xxx", " y ", " y ", Character.valueOf('x'), ItemManager.topaz, Character.valueOf('y'), ItemManager.whiteStick});
+        GameRegistry.addRecipe((ItemStack)new ItemStack(ItemManager.TopazAxe, 1), (Object[])new Object[]{"xx ", "xy ", " y ", Character.valueOf('x'), ItemManager.topaz, Character.valueOf('y'), ItemManager.whiteStick});
+        GameRegistry.addRecipe((ItemStack)new ItemStack(ItemManager.AgathaShovel, 1), (Object[])new Object[]{" x ", " y ", " y ", Character.valueOf('x'), ItemManager.agate, Character.valueOf('y'), ItemManager.whiteStick});
+        GameRegistry.addRecipe((ItemStack)new ItemStack(ItemManager.AgathaPickaxe, 1), (Object[])new Object[]{"xxx", " y ", " y ", Character.valueOf('x'), ItemManager.agate, Character.valueOf('y'), ItemManager.whiteStick});
+        GameRegistry.addRecipe((ItemStack)new ItemStack(ItemManager.AgathaAxe, 1), (Object[])new Object[]{"xx ", "xy ", " y ", Character.valueOf('x'), ItemManager.agate, Character.valueOf('y'), ItemManager.whiteStick});
+        GameRegistry.addRecipe((ItemStack)new ItemStack(ItemManager.EglantineShovel, 1), (Object[])new Object[]{" x ", " y ", " y ", Character.valueOf('x'), ItemManager.eglantine, Character.valueOf('y'), ItemManager.whiteStick});
+        GameRegistry.addRecipe((ItemStack)new ItemStack(ItemManager.EglatinePickaxe, 1), (Object[])new Object[]{"xxx", " y ", " y ", Character.valueOf('x'), ItemManager.eglantine, Character.valueOf('y'), ItemManager.whiteStick});
+        GameRegistry.addRecipe((ItemStack)new ItemStack(ItemManager.EglatineAxe, 1), (Object[])new Object[]{"xx ", "xy ", " y ", Character.valueOf('x'), ItemManager.eglantine, Character.valueOf('y'), ItemManager.whiteStick});
+    }
+}

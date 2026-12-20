@@ -1,0 +1,167 @@
+
+********* BLOCKS **********
+
+tile.portalFire.name=Fire
+tile.etherPortal.name=Portal to heaven
+tile.netherPortal.name=Portal to the Pseudo Nether
+tile.alpheaDirt.name=Dirt of heaven
+tile.holyStone.name=Holystone
+tile.etherGrass.name=Grass Of Heaven
+tile.etherLog.name=Wood Of Heaven
+tile.Cloud.name=Cloud
+tile.etherLeaf.name=Leaves of Haven
+tile.etherPlanks.name=Wooden Plank
+tile.topazore.name=Topaz Ore
+tile.saphireore.name=Sapphire Ore
+tile.Jasperore.name=Jasper Ore
+tile.amethystore.name=Amethyst Ore
+tile.agataore.name=Agate Ore
+tile.rubyOre.name=Ruby Ore
+tile.etherTallGrass.name= TallGrass
+tile.blueTorch.name=Torch
+tile.atlasPortal.name=Just a Portal
+tile.etherBricks.name=Dungeon Bricks
+
+tile.holySlab.name=Holystone Slab
+tile.eglantineore.name=Eglantine Ore
+tile.Dirt.name=Dirt
+tile.etherMushroom.name=Mushroom
+tile.whiteWood.name=White Wood
+tile.etherSapling.name=Purple Tree Sapling
+tile.mushBlue.name=Blue Mushroom
+tile.temple_pillar.name=Temple Pillar
+tile.brownPlanks.name=Planks
+
+********* ENTITY ***********
+
+entity.Elf.name=Elf
+entity.ElfRed.name=Elf
+entity.ElfBlue.name=Elf
+entity.ElfYellow.name=Elf
+entity.ElfPurple.name=Elf
+entity.Ghasquid.name=Ghasquid
+entity.AngelCreeper.name=Angel Creeper
+entity.Atlas.name=Atlas the Titan
+entity.Destroyer.name=Angel without wings
+entity.AngelWarrior.name=Angel without wings
+entity.Avenger.name=The Avenger
+entity.FlyingPig.name=Flying Bacon
+entity.Angelics.name=Angelics
+entity.Dante.name=Dante The Forbidden One
+entity.Ogre.name=Ogre
+entity.Nix.name=Nix the Angel
+
+********* WINGS *********
+
+item.wings.name=Wings of Angel
+item.blackwings.name=Wings of Demon
+item.wingsRuby.name=Ruby Winged Armor
+item.wingsCelestial.name=Winged Celestial Indestructible Armor
+item.wingsSapphire.name=Sapphire Winged Armor
+item.wingsDiamond.name=Diamond Winged Armor
+item.wingLeft.name=Wing
+itemGroup.etherBlocks = Blocks
+itemGroup.etherItems = Items
+********* ITEMS *********
+item.lighter.name=Pseudo Flint and Steel
+item.whiteStick.name=White Stick
+item.cottonCandy.name=Cotton Candy
+item.greenApple.name=Green Apple
+item.blueBerry.name=Heaven Berry
+
+item.amethyst.name=Amethyst
+
+item.blueGem.name=Blue Gem
+item.greenGem.name=Green Gem
+item.purpleGem.name=Purple Gem
+item.redGem.name=Red Gem
+
+item.staffFire.name=Staff of Explosion
+item.staffSlowness.name=Staff of slowness
+item.staffWither.name=Staff of Decomposition
+item.staffPoison.name=Staff of Poison
+
+item.rubyHelmet.name=Ruby Helmet
+item.rubyPlate.name=Ruby Plate
+item.rubyBoots.name=Ruby Boots
+item.rubyLegs.name=Ruby Legs
+
+item.sapphireHelmet.name=Sapphire Helmet
+item.sapphirePlate.name=Sapphire Plate
+item.sapphireBoots.name=Sapphire Boots
+item.sapphireLegs.name=Sapphire Legs
+
+item.topazHelmet.name=Topaz Helmet
+item.topazPlate.name=Topaz Plate
+item.topazBoots.name=Topaz Boots
+item.topazLegs.name=Topaz Legs
+
+item.agathaHelmet.name=Agate Helmet
+item.agathaPlate.name=Agate Plate
+item.agathaBoots.name=Agate Boots
+item.agathaLegs.name=Agate Legs
+
+item.JasperHelmet.name=Jasper Helmet
+item.JasperPlate.name=Jasper Plate
+item.JasperBoots.name=Jasper Boots
+item.JasperLegs.name=Jasper Legs
+
+item.celestialHelmet.name=Celestial Helmet
+item.celestialPlate.name=Celestial Plate
+item.celestialBoots.name=Celestial Boots
+item.celestialLegs.name=Celestial Legs
+
+item.rubySword.name=Ruby Sword
+item.JasperSword.name=Jasper Sword
+item.topazSword.name=Topaz Sword
+item.sapphireSword.name=Sapphire Sword
+item.agathaSword.name=Agate Sword
+
+item.rubyAxe.name=Ruby Axe
+item.JasperAxe.name=Jasper Axe
+item.topazAxe.name=Topaz Axe
+item.saphireAxe.name=Sapphire Axe
+item.agathaAxe.name=Agate Axe
+
+item.rubyShovel.name=Ruby Shovel
+item.JasperShovel.name=Jasper Shovel
+item.topazShovel.name=Topaz Shovel
+item.saphireShovel.name=Sapphire Shovel
+item.agathaShovel.name=Agate Shovel
+
+item.rubyPickaxe.name=Ruby PickAxe
+item.JasperPickaxe.name=Jasper PickAxe
+item.topazPickaxe.name=Topaz PickAxe
+item.saphirePickaxe.name=Sapphire PickAxe
+item.agathaPickaxe.name=Agate PickAxe
+
+item.etherSword.name=Wooden Sword
+item.etherShovel.name=Wooden Shovel
+item.etherAxe.name=Wooden Axe
+item.etherPickaxe.name=Wooden PickAxe
+
+item.stoneSword.name=HolyStone Sword
+item.stoneShovel.name=HolyStone Shovel
+item.stoneAxe.name=HolyStone Axe
+item.stonePickaxe.name=HolyStone PickAxe
+item.etherPrimordial.name=Primordial Ether Material
+item.etherEssence.name=Primordial Ether Essence Bottle
+ether.cognition.hud.corruption=Cognitive erosion %s%%
+ether.cognition.hud.resistance=Resistance %s%% / %s%%
+ether.cognition.cap=Your resistance cap increased to %s%%.
+ether.cognition.travel.search=Light and dark are searching for solid ground...
+ether.cognition.travel.success=You awaken on safe ground in the Ether.
+ether.cognition.travel.failed=No safe ground nearby. The remaining essence becomes a blessing.
+death.attack.ether_miasma=%1$s was consumed by the miasma
+achievement.ether_boundary=Light and Dark
+achievement.ether_boundary.desc=Survive the unremovable miasma Wither for over three minutes.
+achievement.ether_serious=Are You Serious?
+achievement.ether_serious.desc=Survive for over five minutes and witness Wither III.
+achievement.ether_finale=666, Unbelievable
+achievement.ether_finale.desc=Reach twenty hearts of miasma damage in one hit. The boundary ends here.
+
+
+
+
+
+

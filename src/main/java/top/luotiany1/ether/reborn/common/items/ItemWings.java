@@ -1,0 +1,80 @@
+package top.luotiany1.ether.reborn.common.items;
+
+import top.luotiany1.ether.reborn.AOM;
+import top.luotiany1.ether.reborn.client.entity.ModelWings;
+import top.luotiany1.ether.reborn.common.items.ItemManager;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+import net.minecraft.client.model.ModelBiped;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.item.ItemArmor;
+import net.minecraft.item.ItemStack;
+
+public class ItemWings
+extends ItemArmor {
+    @SideOnly(Side.CLIENT)
+    private static ModelWings Wing1;
+    @SideOnly(Side.CLIENT)
+    private static ModelWings Wing2;
+    @SideOnly(Side.CLIENT)
+    ModelWings armorModel;
+
+    @SideOnly(Side.CLIENT)
+    public ModelBiped getWingModel(int id) {
+        if (Wing1 == null) Wing1 = new ModelWings(1.0f);
+        if (Wing2 == null) Wing2 = new ModelWings(1.0f);
+        switch (id) {
+            case 0: {
+                return Wing1;
+            }
+            case 1: {
+                return Wing2;
+            }
+        }
+        return Wing1;
+    }
+
+    public ItemWings(ItemArmor.ArmorMaterial par1Material, int par2, int par3) {
+        super(par1Material, par2, par3);
+        this.setCreativeTab(AOM.tabItems);
+    }
+
+    @SideOnly(value=Side.CLIENT)
+    public ModelWings getArmorModel(EntityLivingBase entityLiving, ItemStack itemStack, int armorSlot) {
+        if (this.armorModel == null) this.armorModel = (ModelWings)getWingModel(0);
+        if (itemStack != null) {
+            if (itemStack.getItem() instanceof ItemWings) {
+                int type = ((ItemArmor)itemStack.getItem()).armorType;
+                this.armorModel = type == 1 || type == 3 ? (ModelWings)this.getWingModel(0) : (ModelWings)this.getWingModel(1);
+            }
+            this.armorModel.bipedHead.showModel = armorSlot == 0;
+            this.armorModel.bipedHeadwear.showModel = armorSlot == 0;
+            this.armorModel.bipedBody.showModel = armorSlot == 1 || armorSlot == 2;
+            this.armorModel.bipedRightArm.showModel = armorSlot == 1;
+            this.armorModel.bipedLeftArm.showModel = armorSlot == 1;
+            this.armorModel.bipedRightLeg.showModel = armorSlot == 2 || armorSlot == 3;
+            this.armorModel.bipedLeftLeg.showModel = armorSlot == 2 || armorSlot == 3;
+            this.armorModel.isSneak = entityLiving.isSneaking();
+            this.armorModel.isRiding = entityLiving.isRiding();
+            this.armorModel.isChild = entityLiving.isChild();
+            if (entityLiving instanceof EntityPlayer) {
+                this.armorModel.aimedBow = ((EntityPlayer)entityLiving).getItemInUseDuration() > 2;
+            }
+            return this.armorModel;
+        }
+        return this.armorModel;
+    }
+
+    public String getArmorTexture(ItemStack stack, Entity entity, int slot, String type) {
+        if (stack.getItem() == ItemManager.wings) {
+            return "ether:textures/models/wings/wings.png";
+        }
+        if (stack.getItem() == ItemManager.wings) {
+            return "ether:textures/models/wings/wings.png";
+        }
+        return null;
+    }
+}
+
